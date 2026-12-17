@@ -5,7 +5,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Vcube Training Institute{% endblock %}</title>
+    <script>
+        (() => {
+            const savedTheme = localStorage.getItem('vcube-theme');
+            if (savedTheme === 'dark' || savedTheme === 'light') {
+                document.documentElement.dataset.theme = savedTheme;
+            }
+        })();
+    </script>
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <script src="{% static 'js/theme.js' %}" defer></script>
 </head>
 <body>
 
@@ -17,6 +26,9 @@
                 <a href="{% url 'student_list' %}">Students</a>
                 <a href="{% url 'course_list' %}">Courses</a>
                 <a href="{% url 'student_add' %}" class="nav-button">Register Student</a>
+                <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+                    <span class="theme-toggle-icon" aria-hidden="true">☾</span>
+                </button>
             </nav>
         </div>
     </header>

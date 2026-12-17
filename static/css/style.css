@@ -1,3 +1,41 @@
+:root {
+    color-scheme: light;
+    --page-background: #f4f7fb;
+    --surface-background: #ffffff;
+    --text-color: #263445;
+    --heading-color: #142b45;
+    --muted-color: #68788a;
+    --border-color: #e5eaf0;
+    --input-border: #ccd5df;
+    --table-header-background: #edf3f8;
+    --link-color: #1d4ed8;
+    --accent-color: #2563eb;
+    --accent-hover: #1d4ed8;
+    --nav-background: #142b45;
+    --nav-text: #ffffff;
+    --danger-color: #c0392b;
+    --card-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="dark"] {
+    color-scheme: dark;
+    --page-background: #171c24;
+    --surface-background: #222a35;
+    --text-color: #e3eaf3;
+    --heading-color: #f1f5f9;
+    --muted-color: #a7b3c2;
+    --border-color: #394555;
+    --input-border: #4a586a;
+    --table-header-background: #2d3745;
+    --link-color: #8ab4ff;
+    --accent-color: #3978e8;
+    --accent-hover: #5590f5;
+    --nav-background: #10151c;
+    --nav-text: #f1f5f9;
+    --danger-color: #ef6b6b;
+    --card-shadow: 0 3px 15px rgba(0, 0, 0, 0.2);
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -6,9 +44,10 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: #f4f7fb;
-    color: #263445;
+    background: var(--page-background);
+    color: var(--text-color);
     line-height: 1.6;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .container {
@@ -18,8 +57,8 @@ body {
 }
 
 .navbar {
-    background: #142b45;
-    color: white;
+    background: var(--nav-background);
+    color: var(--nav-text);
     padding: 18px 0;
 }
 
@@ -38,14 +77,38 @@ body {
 }
 
 .navbar a {
-    color: white;
+    color: var(--nav-text);
     text-decoration: none;
 }
 
 .nav-button {
-    background: #159b91;
+    background: var(--accent-color);
     padding: 9px 15px;
     border-radius: 5px;
+}
+
+.theme-toggle {
+    display: inline-flex;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--nav-text);
+    cursor: pointer;
+    font-size: 21px;
+    line-height: 1;
+}
+
+.theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.theme-toggle:focus-visible {
+    outline: 2px solid var(--nav-text);
+    outline-offset: 3px;
 }
 
 .main-content {
@@ -64,14 +127,14 @@ body {
 
 h1 {
     margin-bottom: 8px;
-    color: #142b45;
+    color: var(--heading-color);
 }
 
 .card {
-    background: white;
+    background: var(--surface-background);
     padding: 25px;
     border-radius: 9px;
-    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+    box-shadow: var(--card-shadow);
     margin-bottom: 20px;
 }
 
@@ -82,7 +145,7 @@ h1 {
 .btn,
 .delete-btn {
     display: inline-block;
-    background: #159b91;
+    background: var(--accent-color);
     color: white;
     padding: 10px 17px;
     border: none;
@@ -93,7 +156,7 @@ h1 {
 }
 
 .btn:hover {
-    background: #107b73;
+    background: var(--accent-hover);
 }
 
 .table-wrapper {
@@ -110,15 +173,15 @@ th,
 td {
     text-align: left;
     padding: 13px;
-    border-bottom: 1px solid #e5eaf0;
+    border-bottom: 1px solid var(--border-color);
 }
 
 th {
-    background: #edf3f8;
+    background: var(--table-header-background);
 }
 
 td a {
-    color: #087e83;
+    color: var(--link-color);
     text-decoration: none;
 }
 
@@ -142,25 +205,35 @@ form select,
 form textarea {
     width: 100%;
     padding: 11px;
-    border: 1px solid #ccd5df;
+    border: 1px solid var(--input-border);
     border-radius: 5px;
     font-size: 15px;
+    background: var(--surface-background);
+    color: var(--text-color);
+}
+
+form input:focus,
+form select:focus,
+form textarea:focus {
+    border-color: var(--accent-color);
+    outline: 2px solid var(--accent-color);
+    outline-offset: 1px;
 }
 
 form ul.errorlist {
-    color: #c0392b;
+    color: var(--danger-color);
     margin: 5px 0;
     list-style: none;
 }
 
 .cancel-link {
-    color: #42566b;
+    color: var(--link-color);
     margin-left: 12px;
     text-decoration: none;
 }
 
 .delete-btn {
-    background: #c0392b;
+    background: var(--danger-color);
 }
 
 .detail-card {
@@ -179,12 +252,12 @@ form ul.errorlist {
 
 .empty-message {
     padding: 20px 0;
-    color: #68788a;
+    color: var(--muted-color);
 }
 
 footer {
-    background: #142b45;
-    color: white;
+    background: var(--nav-background);
+    color: var(--nav-text);
     text-align: center;
     padding: 18px;
 }
@@ -198,5 +271,10 @@ footer {
 
     .navbar nav {
         gap: 12px;
+    }
+
+    .theme-toggle {
+        width: 36px;
+        height: 36px;
     }
 }   
