@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block title %}Course Details | Vcube{% endblock %}
+
+{% block content %}
+
+<div class="card detail-card">
+    <h1>{{ course.name }}</h1>
+
+    <p><strong>Duration:</strong> {{ course.duration }}</p>
+    <p><strong>Fee:</strong> ₹{{ course.fee }}</p>
+    <p><strong>Trainer:</strong> {{ course.trainer.name }}</p>
+    <p><strong>Trainer Email:</strong> {{ course.trainer.email }}</p>
+
+    <a href="{% url 'course_list' %}" class="cancel-link">Back to Courses</a>
+</div>
+
+{% endblock %}

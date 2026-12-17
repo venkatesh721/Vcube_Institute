@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}Student Details | Vcube{% endblock %}
+
+{% block content %}
+
+<div class="card detail-card">
+    <h1>Student Details</h1>
+
+    <p><strong>Name:</strong> {{ student.name }}</p>
+    <p><strong>Email:</strong> {{ student.email }}</p>
+    <p><strong>Phone:</strong> {{ student.phone }}</p>
+    <p><strong>Joining Date:</strong> {{ student.joining_date }}</p>
+    <p><strong>Course:</strong> {{ student.course.name }}</p>
+
+    <div class="actions">
+        <a href="{% url 'student_edit' student.pk %}" class="btn">Edit</a>
+        <a href="{% url 'student_list' %}" class="cancel-link">Back</a>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}Courses | Vcube{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1>Our Courses</h1>
+        <p>Explore the training programs offered by Vcube.</p>
+    </div>
+</div>
+
+<div class="course-grid">
+    {% for course in courses %}
+        <div class="card">
+            <h2>{{ course.name }}</h2>
+            <p><strong>Duration:</strong> {{ course.duration }}</p>
+            <p><strong>Fee:</strong> ₹{{ course.fee }}</p>
+            <p><strong>Trainer:</strong> {{ course.trainer.name }}</p>
+
+            <a href="{% url 'course_detail' course.pk %}" class="btn">View Course</a>
+        </div>
+    {% empty %}
+        <p>No courses available yet.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}
